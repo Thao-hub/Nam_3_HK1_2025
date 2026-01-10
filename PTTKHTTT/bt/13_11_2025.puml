@@ -1,0 +1,85 @@
+@startuml use
+' === Cài đặt & Tiêu đề ===
+title Sơ đồ Use Case - Hệ thống Quản lý Bán hàng(Trần Thị Thanh Thảo)
+left to right direction
+skinparam packageStyle rectangle
+
+' === Định nghĩa Actors ===
+actor "Người dùng" as NDHT
+actor "Người quản lý" as NQL
+actor "Nhân viên bán hàng" as NVBH
+actor "Kế toán" as Ketoan
+actor "Khách hàng" as KH
+
+' === Kế thừa giữa các Actor ===
+NQL --|> NDHT
+NVBH --|> NDHT
+Ketoan --|> NDHT
+
+' === Định nghĩa Use Cases ===
+rectangle {
+
+    ' --- UCs chung ---
+    (Đăng nhập) as UC_Login
+    (Quên mật khẩu) as UC_ForgotPass
+    (Tạo tài khoản) as UC_TaoTK
+
+    ' --- UCs Người Quản lý ---
+    (Quản lý DS nhân viên) as UC_QLNV
+    (Quản lý DS hàng hoá) as UC_QLHH
+    (Quản lý DS khách hàng) as UC_QLKH
+    (Quản lý tồn kho) as UC_QLTK
+
+    ' --- UCs Kế toán ---
+    (Tạo báo cáo doanh thu) as UC_BCDT
+    (Theo dõi công nợ) as UC_CongNo
+
+    ' --- UCs Nhân viên Bán hàng ---
+    (Tạo đơn hàng) as UC_TaoDon
+    (Xem tồn kho) as UC_XemTK
+    (Tra cứu TT khách hàng) as UC_TraCuuKH
+
+    ' --- UCs Khách hàng ---
+    (Xem thông tin sản phẩm) as UC_XemSP
+    (Đặt hàng) as UC_DatHang
+}
+
+' === Quan hệ (Actor <-> UC) ===
+
+' --- Quan hệ Người dùng hệ thống ---
+NDHT --> UC_Login
+
+' --- Người Quản lý ---
+NQL --> UC_QLNV
+NQL --> UC_QLHH
+NQL --> UC_QLKH
+NQL --> UC_QLTK
+
+' --- Nhân viên Bán hàng ---
+NVBH --> UC_TaoDon
+NVBH --> UC_XemTK
+NVBH --> UC_TraCuuKH
+
+' --- Kế toán ---
+Ketoan --> UC_BCDT
+Ketoan --> UC_CongNo
+
+' --- Khách hàng ---
+KH --> UC_XemSP
+KH --> UC_TaoTK
+KH --> UC_Login
+KH --> UC_DatHang
+
+' === Quan hệ giữa Use Case ===
+
+' --- extend ---
+UC_Login <.. UC_ForgotPass : <<extend>>
+
+' --- include ---
+UC_TaoDon ..> UC_XemTK : <<include>>
+UC_TaoDon ..> UC_TraCuuKH : <<include>>
+
+' --- dependency ---
+UC_DatHang ..> UC_Login : "yêu cầu"
+UC_Login <.. UC_TaoTK : "yêu cầu"
+@enduml

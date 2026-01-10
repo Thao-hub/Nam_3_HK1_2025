@@ -1,0 +1,75 @@
+classDiagram
+direction TB
+
+%% ====== CÁC NHÓM LỚP ======
+
+%% --- Tầng 1: Thông tin nguồn ---
+%% ------------------------------
+%% Chứa Nước sản xuất và Nhà cung cấp
+class NUOCSANXUAT {
+    +MaNuocSX: int
+    +TenNuocSX: string
+    +getThongTin(): void
+}
+
+class NHACUNGCAP {
+    +MaNCC: int
+    +TenNCC: string
+    +getThongTin(): void
+}
+
+%% --- Tầng 2: Nghiệp vụ nhập kho ---
+%% -----------------------------------
+class HANGHOA {
+    +MaHH: int
+    +MaNuocSX: int
+    +TenHH: string
+    +GiaBanChung: double
+    +tinhGiaBan(): double
+    +getThongTin(): void
+}
+
+class PHIEUNHAPKHO {
+    +MaPN: int
+    +MaNCC: int
+    +NgayNhap: date
+    +tinhTongTien(): double
+    +getThongTin(): void
+}
+
+class CHITIETNHAPKHO {
+    +MaHH: int
+    +MaPN: int
+    +SoLuongNhap: int
+    +DonGiaNhap: double
+    +tinhThanhTien(): double
+    +getThongTin(): void
+}
+
+%% --- Tầng 3: Quản lý tồn kho ---
+%% -------------------------------
+class TONKHO {
+    +MaPN: int
+    +MaHH: string
+    +TenHH: string
+    +TenNuocSX: string
+    +NgayNhap: date
+    +SoLuongNhap: int
+    +DonGiaNhap: double
+    +tinhGiaBan(): double
+    +getThongTin(): void
+}
+
+%% ====== CÁC MỐI QUAN HỆ (CÓ HƯỚNG, THEO LOGIC NGHIỆP VỤ) ======
+
+%% Tầng 1 -> Tầng 2
+NUOCSANXUAT "1" --> "many" HANGHOA : sản xuất
+NHACUNGCAP "1" --> "many" PHIEUNHAPKHO : cung cấp
+
+%% Quan hệ trong tầng 2
+HANGHOA "1" --> "many" CHITIETNHAPKHO : có trong
+PHIEUNHAPKHO "1" *-- "many" CHITIETNHAPKHO : gồm
+
+%% Tầng 2 -> Tầng 3
+CHITIETNHAPKHO "1" o-- "many" TONKHO : cập nhật
+HANGHOA "1" --> "many" TONKHO : thuộc
