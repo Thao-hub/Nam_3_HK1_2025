@@ -1,0 +1,28 @@
+@startuml
+skinparam style strictuml
+|Thủ thư|
+start
+:Chọn sách cần sửa từ danh sách;
+:Nhấn nút "Sửa";
+|Hệ thống|
+:Truy vấn thông tin chi tiết Sách;
+:Load dữ liệu lên các ô nhập liệu (Textbox, Combobox);
+|Thủ thư|
+:Chỉnh sửa thông tin (Tên, Tác giả, SL, Thể loại...);
+:Nhấn nút "Lưu thay đổi";
+|Hệ thống|
+:Kiểm tra dữ liệu (Rỗng? Định dạng số?);
+if (Dữ liệu hợp lệ?) then ([Không])
+    :Báo lỗi nhập liệu;
+    stop
+else ([Có])
+    :UPDATE bảng Sach WHERE MaSach = ...;
+    if (Cập nhật thành công?) then ([Đúng])
+        :Thông báo "Cập nhật thành công";
+        :Làm mới danh sách hiển thị;
+    else ([Lỗi])
+        :Báo lỗi hệ thống;
+    endif
+endif
+stop
+@enduml

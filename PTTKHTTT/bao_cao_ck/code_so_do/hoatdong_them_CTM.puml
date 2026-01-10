@@ -1,0 +1,21 @@
+@startuml
+skinparam style strictuml
+|Thủ thư|
+start
+:Trên phiếu mượn vừa tạo;
+:Nhập/Quét Mã Sách;
+|Hệ thống|
+:Kiểm tra tồn kho (Bảng Sach);
+if (SoLuong > 0?) then ([Sai - Hết sách])
+    :Báo lỗi "Sách đã hết";
+    stop
+else ([Đúng - Còn sách])
+    fork
+        :INSERT bảng ChiTietMuon;
+    fork again
+        :UPDATE bảng Sach (SoLuong = SoLuong - 1);
+    end fork
+    :Cập nhật lưới danh sách sách đã chọn;
+endif
+stop
+@enduml

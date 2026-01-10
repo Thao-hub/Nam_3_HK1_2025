@@ -1,0 +1,54 @@
+classDiagram
+    %% --- KHAI BÁO CÁC LỚP ---
+    class NhanVien {
+        -MaNV : String
+        -HoTen : String
+        +TaoDonHang() : void
+    }
+
+    class KhachHang {
+        -MaKH : String
+        -SDT : String
+        -DiemTichLuy : int
+        +CapNhatDiem(int) : void
+    }
+
+    class DonHang {
+        -MaDon : String
+        -NgayLap : Date
+        -TongTien : double
+        +TinhTongTien() : double
+        +ThanhToan() : boolean
+    }
+
+    class ChiTietDonHang {
+        -SoLuong : int
+        -DonGiaBan : double
+        +TinhThanhTien() : double
+    }
+
+    class SanPham {
+        -MaSP : String
+        -TenSP : String
+        -GiaHienTai : double
+        -SoLuongTon : int
+        +KiemTraTon(int) : boolean
+        +TruTonKho(int) : void
+    }
+
+    %% --- ĐỊNH NGHĨA MỐI LIÊN KẾT THEO ĐÚNG HÌNH ẢNH MẪU ---
+
+    %% 1. Association (Liên kết): Mũi tên thường
+    %% Nhân viên "Tạo" Đơn hàng
+    NhanVien "1" --> "0..*" DonHang : Tạo
+
+    %% Khách hàng "Mua" Đơn hàng
+    KhachHang "0..1" --> "0..*" DonHang : Mua
+
+    %% 2. Composition (Tổng hợp): HÌNH THOI ĐẶC (*--)
+    %% Quan hệ "Sống chết có nhau": Đơn hàng chứa Chi tiết
+    DonHang "1" *-- "1..*" ChiTietDonHang : Chứa
+
+    %% 3. Aggregation (Toàn thể): HÌNH THOI RỖNG (o--)
+    %% Quan hệ "Lỏng lẻo": Sản phẩm là tập hợp gốc, Chi tiết tham chiếu tới nó
+    SanPham "1" o-- "0..*" ChiTietDonHang : Có trong

@@ -1,0 +1,41 @@
+@startuml
+actor ":Thủ thư" as TT
+boundary ":ManHinh ThemSach" as UI
+control ":XuLy Sach" as Ctrl
+entity ":TheLoai" as TL
+entity ":NhaXuatBan" as NXB
+entity ":Sach" as S
+
+TT -> UI : Mo chuc nang Them Sach
+activate UI
+
+UI -> Ctrl : Lay danh sach danh muc()
+activate Ctrl
+Ctrl -> TL : getAllTheLoai()
+activate TL
+TL --> Ctrl : List<TheLoai>
+deactivate TL
+Ctrl -> NXB : getAllNXB()
+activate NXB
+NXB --> Ctrl : List<NXB>
+deactivate NXB
+Ctrl --> UI : Hien thi Combobox
+deactivate Ctrl
+
+TT -> UI : Nhap thong tin & Nhan Luu
+UI -> Ctrl : Yeu cau them sach(ThongTinSach)
+activate Ctrl
+
+alt Du lieu hop le
+    Ctrl -> S : themSach(ThongTinSach)
+    activate S
+    S --> Ctrl : Ket qua (ThanhCong)
+    deactivate S
+    Ctrl --> UI : Thong bao "Them thanh cong"
+else Du lieu loi
+    Ctrl --> UI : Bao loi nhap lieu
+end
+
+deactivate Ctrl
+deactivate UI
+@enduml

@@ -1,0 +1,105 @@
+classDiagram
+    direction TB
+
+    class TheLoai {
+        -maTheLoai : String
+        -tenTheLoai : String
+        +themTheLoai() : void
+        +suaTheLoai() : void
+        +xoaTheLoai() : void
+    }
+
+    class NhaXuatBan {
+        -maNXB : String
+        -tenNXB : String
+        +themNXB() : void
+        +suaNXB() : void
+        +xoaNXB() : void
+    }
+
+    class Sach {
+        -maSach : String
+        -tenSach : String
+        -tacGia : String
+        -soLuong : int
+        -maTheLoai : String
+        -maNXB : String
+        +themSach() : void
+        +suaSach() : void
+        +xoaSach() : void
+        +kiemTraConSach() : boolean
+    }
+
+    class NguoiDung {
+        -maNguoiDung : String
+        -tenDangNhap : String
+        -matKhau : String
+        -vaiTro : String
+        -trangThai : String
+        +dangnhap() : boolean
+        +dangxuat() : void
+        +doiMatkhau() : void
+    }
+
+    class SinhVien {
+        -maSinhVien : String
+        -hoTen : String
+        -lop : String
+        -email : String
+        -sdt : String
+        +themSinhVien() : void
+        +suaThongTin() : void
+        +xoaSinhVien() : void
+        +xemLichSuMuon() : List~PhieuMuon~
+    }
+
+    class ThuThu {
+        -maThuThu : String
+        -hoTen : String
+        -email : String
+        -sdt : String
+        +themThuThu() : void
+        +suaThongTin() : void
+        +xoaThuThu() : void
+        +lapPhieuMuon() : PhieuMuon
+        +ghiNhanTra() : void
+    }
+
+    class PhieuMuon {
+        -maPhieuMuon : String
+        -ngayMuon : Date
+        -ngayHenTra : Date
+        -trangThai : String
+        -maSinhVien : String
+        -maThuThu : String
+        +themPhieuMuon() : void
+        +suaPhieuMuon() : void
+        +xoaPhieuMuon() : void
+    }
+
+    class ChiTietMuon {
+        -maCTMuon : String
+        -maPhieuMuon : String
+        -maSach : String
+        -soLuongMuon : int
+        -ngayTra : Date
+        +themChiTietMuon() : void
+        +suaChiTietMuon() : void
+        +xoaChiTietMuon() : void
+    }
+
+    %% Kế thừa (Inheritance)
+    NguoiDung "1" <|-- "0..1"SinhVien
+    NguoiDung "1"<|-- "0..1"ThuThu
+
+    %% Quan hệ giữa danh mục và sách
+    TheLoai "1" *-- "0..*" Sach
+    NhaXuatBan "1" *-- "0..*" Sach
+
+    %% Quan hệ Sinh viên / Thủ thư - Phiếu mượn
+    SinhVien "1" o-- "0..*" PhieuMuon
+    ThuThu "1" o-- "0..*" PhieuMuon
+
+    %% Phiếu mượn - Chi tiết mượn - Sách
+    PhieuMuon "1" *-- "1..*" ChiTietMuon
+    Sach "1" o-- "0..*" ChiTietMuon

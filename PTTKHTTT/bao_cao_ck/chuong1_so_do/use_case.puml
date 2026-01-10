@@ -1,0 +1,47 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+' Cấu hình màu sắc
+skinparam usecase {
+    BackgroundColor Pink
+    BorderColor DarkRed
+    ArrowColor Black
+}
+skinparam rectangle {
+    BackgroundColor LightBlue
+    BorderColor Blue
+}
+
+actor "Nhân viên Thu ngân" as NV
+actor "Khách hàng" as KH
+
+rectangle "Hệ thống Quản lý Đơn hàng" {
+  usecase "Đăng nhập" as Login
+  usecase "Tra cứu sản phẩm" as TimKiem
+  usecase "Tạo đơn hàng" as TaoDon
+  usecase "Thanh toán" as ThanhToan
+  usecase "In hóa đơn" as InHD
+  usecase "Đăng ký thành viên" as DangKy
+
+  ' Quan hệ
+ 
+
+  NV --> TaoDon
+  NV --> DangKy
+  
+  KH --> DangKy : Cung cấp thông tin
+
+  ' Include: Muốn tạo đơn phải đăng nhập
+  TaoDon <.. Login : <<include>>
+  
+  ' Include: Tạo đơn xong bắt buộc phải thanh toán
+  TaoDon ..> ThanhToan : <<include>>
+  
+  ' Extend: In hóa đơn là tùy chọn sau khi thanh toán
+  ThanhToan <.. InHD : <<extend>>
+  
+  ' Extend: Trong lúc tạo đơn có thể cần tìm SP
+  TaoDon <.. TimKiem : <<extend>>
+}
+@enduml

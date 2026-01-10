@@ -1,0 +1,56 @@
+@startuml
+skinparam style strictuml
+actor "Sinh viên" as SV
+boundary ":ManHinh DanhSachSach" as UI
+control ":XuLy Sach" as Ctrl
+entity ":Sach" as Sach
+
+SV -> UI : Chọn menu 'Danh sách sách'
+activate UI
+
+UI -> Ctrl : layDanhSachSach(Trang = 1)
+activate Ctrl
+
+' Logic lấy dữ liệu phân trang
+Ctrl -> Sach : demTongSoSach()
+activate Sach
+Sach --> Ctrl : TongSoLuong (VD: 150 cuốn)
+deactivate Sach
+
+Ctrl -> Ctrl : tinhSoTrang(TongSoLuong, PageSize=20)
+note right: VD: 150/20 = 8 trang
+
+Ctrl -> Sach : getSachPhanTrang(Offset=0, Limit=20)
+activate Sach
+Sach --> Ctrl : List<SachDTO>
+note left: Dữ liệu đã bao gồm \nTên Thể loại & Tên NXB
+deactivate Sach
+
+Ctrl --> UI : Tra ve (ListSach, TongSoTrang)
+deactivate Ctrl
+
+UI -> UI : renderDanhSach()
+UI --> SV : Hiển thị trang 1 + Thanh phân trang
+
+' Kịch bản sinh viên chuyển trang
+opt Sinh viên chuyển sang trang 2
+    SV -> UI : Nhấn nút 'Trang 2'
+    UI -> Ctrl : layDanhSachSach(Trang = 2)
+    activate Ctrl
+    
+    ' Tính toán vị trí bắt đầu lấy dữ liệu
+    Ctrl -> Ctrl : calcOffset(Page=2) -> Offset=20
+    
+    Ctrl -> Sach : getSachPhanTrang(Offset=20, Limit=20)
+    activate Sach
+    Sach --> Ctrl : List<SachDTO> (Trang 2)
+    deactivate Sach
+    
+    Ctrl --> UI : Tra ve ListSach moi
+    deactivate Ctrl
+    
+    UI -> UI : capNhatGiaoDien()
+end
+
+deactivate UI
+@enduml

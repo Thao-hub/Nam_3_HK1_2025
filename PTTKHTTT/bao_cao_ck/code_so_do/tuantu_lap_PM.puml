@@ -1,0 +1,59 @@
+@startuml
+actor ":Thủ thư" as TT
+boundary ":ManHinh LapPhieu" as UI
+control ":XuLy MuonTra" as Ctrl
+entity ":SinhVien" as SV
+entity ":ThuThu" as ThuThu_Entity
+entity ":PhieuMuon" as PM
+
+' --- Giai đoạn 1: Load dữ liệu lên ComboBox ---
+TT -> UI : Mo chuc nang Lap Phieu
+activate UI
+
+UI -> Ctrl : Lay danh sach Sinh Vien & Thu Thu
+activate Ctrl
+
+par Load du lieu song song
+    Ctrl -> SV : getAllSinhVien()
+    activate SV
+    SV --> Ctrl : List<SinhVien>
+    deactivate SV
+    
+    Ctrl -> ThuThu_Entity : getAllThuThu()
+    activate ThuThu_Entity
+    ThuThu_Entity --> Ctrl : List<ThuThu>
+    deactivate ThuThu_Entity
+end
+
+Ctrl --> UI : Hien thi du lieu len 2 ComboBox
+deactivate Ctrl
+
+' --- Giai đoạn 2: Chọn thông tin ---
+TT -> UI : Chon Sinh Vien (tu ComboBox)
+activate UI
+UI -> Ctrl : Lay thong tin chi tiet SV(MaSV)
+activate Ctrl
+Ctrl -> SV : getThongTin(MaSV)
+activate SV
+SV --> Ctrl : ThongTinSV (Ten, Lop)
+deactivate SV
+Ctrl --> UI : Hien thi Ten & Lop (readonly)
+deactivate Ctrl
+
+TT -> UI : Chon Thu Thu (tu ComboBox)
+TT -> UI : Chon Ngay Hen Tra
+
+' --- Giai đoạn 3: Thực hiện tạo phiếu ---
+TT -> UI : Nhan 'Tao Phieu'
+UI -> Ctrl : Tao phieu muon(MaSV, MaTT, NgayHen)
+activate Ctrl
+
+Ctrl -> PM : themPhieuMuon(Data)
+activate PM
+PM --> Ctrl : Tra ve MaPhieuMuon moi
+deactivate PM
+
+Ctrl --> UI : Thong bao tao phieu thanh cong
+deactivate Ctrl
+deactivate UI
+@enduml

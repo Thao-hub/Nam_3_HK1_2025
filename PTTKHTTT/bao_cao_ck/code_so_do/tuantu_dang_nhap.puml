@@ -1,0 +1,32 @@
+@startuml
+actor "Người dùng" as Actor
+boundary ":ManHinh DangNhap" as UI
+control ":XuLy DangNhap" as Ctrl
+entity ":NguoiDung" as ND
+
+Actor -> UI : Nhập Username, Password
+activate UI
+
+UI -> Ctrl : Gui yeu cau dang nhap(User, Pass)
+activate Ctrl
+
+Ctrl -> ND : Lay thong tin nguoi dung(User)
+activate ND
+ND --> Ctrl : Tra ve (PassHash, VaiTro, TrangThai)
+deactivate ND
+
+alt Mat khau khong dung hoac User khong ton tai
+    Ctrl --> UI : Thong bao loi dang nhap
+else Mat khau dung
+    Ctrl -> UI : Xac thuc thanh cong
+    
+    alt VaiTro == 'thuthu'
+        UI -> UI : Chuyen huong trang Quan Tri (Admin)
+    else VaiTro == 'sinhvien'
+        UI -> UI : Chuyen huong trang Tra Cuu (User)
+    end
+end
+
+deactivate Ctrl
+deactivate UI
+@enduml

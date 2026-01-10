@@ -1,0 +1,37 @@
+@startuml
+autonumber
+actor ":Thu Ngân" as NV
+boundary ":ManHinh ThanhToan" as UI
+control ":XuLy ThanhToan" as Ctrl
+entity ":DonHang" as DH
+entity ":KhachHang" as KH
+
+NV -> UI : 1. Chon 'Thanh Toan'
+activate UI
+
+UI -> Ctrl : 2. Gui yeu cau thanh toan(MaDon)
+activate Ctrl
+
+Ctrl -> DH : 3. Lay thong tin tong tien()
+activate DH
+DH --> Ctrl : 4. Tra ve (TongTien)
+deactivate DH
+
+opt Khach co tich diem
+    Ctrl -> KH : 5. Cong diem tich luy()
+    activate KH
+    KH --> Ctrl : 6. Xac nhan
+    deactivate KH
+end
+
+Ctrl -> DH : 7. Cap nhat trang thai 'Da Thanh Toan'
+activate DH
+DH --> Ctrl : 8. Thanh cong
+deactivate DH
+
+Ctrl --> UI : 9. Hien thi 'Thanh toan xong'
+deactivate Ctrl
+
+UI --> NV : 10. In Hoa Don
+deactivate UI
+@enduml

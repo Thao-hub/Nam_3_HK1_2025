@@ -1,0 +1,24 @@
+@startuml
+skinparam style strictuml
+|Thủ thư|
+start
+:Mở chức năng Thêm Sách;
+|Hệ thống|
+:Truy vấn bảng TheLoai;
+:Truy vấn bảng NhaXuatBan;
+:Hiển thị dữ liệu lên Combobox;
+|Thủ thư|
+:Nhập thông tin sách (Tên, Tác giả, SL...);
+:Chọn Thể loại & NXB;
+:Nhấn Lưu;
+|Hệ thống|
+:Kiểm tra dữ liệu rỗng?;
+if (Hợp lệ?) then ([Không])
+    :Báo lỗi nhập liệu;
+    stop
+else ([Có])
+    :INSERT vào bảng Sach;
+    :Thông báo "Thêm thành công";
+endif
+stop
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+skinparam style strictuml
+actor "Người dùng" as User
+boundary ":ManHinh Chinh" as MainUI
+boundary ":HopThoai XacNhan" as Dialog
+control ":HeThong Auth" as Sys
+boundary ":ManHinh DangNhap" as LoginUI
+
+User -> MainUI : Nhấn nút 'Đăng xuất'
+activate MainUI
+
+MainUI -> Dialog : HienThi(YesNo)
+activate Dialog
+
+User -> Dialog : Chọn 'Có' (Xác nhận)
+Dialog -> Sys : xuLyDangXuat()
+activate Sys
+
+' Hủy phiên làm việc
+Sys -> Sys : clearSession()
+Sys -> Sys : xoaCacheCucBo()
+
+' Chuyển hướng
+Sys -> LoginUI : Navigate()
+activate LoginUI
+LoginUI --> User : Hiển thị màn hình Đăng nhập
+deactivate LoginUI
+
+Sys --> Dialog : Đóng hộp thoại
+deactivate Sys
+deactivate Dialog
+deactivate MainUI
+@enduml

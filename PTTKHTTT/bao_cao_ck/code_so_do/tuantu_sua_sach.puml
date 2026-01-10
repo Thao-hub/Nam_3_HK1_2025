@@ -1,0 +1,31 @@
+@startuml
+actor ":Thủ thư" as TT
+boundary ":ManHinh SuaSach" as UI
+control ":XuLy Sach" as Ctrl
+entity ":Sach" as S
+
+TT -> UI : Chon sach can sua & Nhan 'Sua'
+activate UI
+
+UI -> Ctrl : Lay chi tiet sach(MaSach)
+activate Ctrl
+Ctrl -> S : getThongTinSach(MaSach)
+activate S
+S --> Ctrl : Thong tin chi tiet
+deactivate S
+Ctrl --> UI : Hien thi len Form
+deactivate Ctrl
+
+TT -> UI : Sua thong tin & Nhan 'Luu'
+UI -> Ctrl : Yeu cau cap nhat(ThongTinMoi)
+activate Ctrl
+
+Ctrl -> S : suaSach(ThongTinMoi)
+activate S
+S --> Ctrl : Ket qua (ThanhCong)
+deactivate S
+
+Ctrl --> UI : Thong bao & Lam moi danh sach
+deactivate Ctrl
+deactivate UI
+@enduml

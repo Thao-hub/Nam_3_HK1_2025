@@ -1,0 +1,27 @@
+@startuml
+skinparam style strictuml
+|Thủ thư|
+start
+:Mở phiếu mượn của SV;
+:Chọn sách được trả;
+:Nhấn Xác nhận Trả;
+|Hệ thống|
+fork
+    :UPDATE ChiTietMuon (NgayTra = Today);
+fork again
+    :UPDATE Sach (SoLuong = SoLuong + 1);
+end fork
+:Kiểm tra phiếu còn sách nào chưa trả?;
+if (Còn sách chưa trả?) then ([Có])
+    :Phiếu vẫn giữ trạng thái "Đang mượn";
+else ([Không - Đã trả hết])
+    :So sánh Ngày Trả vs Ngày Hẹn;
+    if (Ngày Trả > Ngày Hẹn?) then ([Trễ])
+        :UPDATE PhieuMuon (TrangThai = 'Trễ hạn');
+    else ([Đúng hạn])
+        :UPDATE PhieuMuon (TrangThai = 'Đã trả');
+    endif
+endif
+:Thông báo thành công;
+stop
+@enduml

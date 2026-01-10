@@ -1,0 +1,22 @@
+@startwbs
+* Hệ thống Quản lý Thư viện
+** Quản lý Hệ thống & Tài khoản
+*** Đăng nhập
+*** Đăng xuất
+*** Quên mật khẩu (Liên hệ Quản trị viên)
+** Chức năng cho Sinh viên (Tra cứu)
+*** Xem danh sách sách
+*** Tìm kiếm sách
+*** Xem chi tiết sách
+*** Xem lịch sử mượn
+** Quản lý Danh mục (Thủ thư)
+*** Quản lý Thể loại
+*** Quản lý Nhà xuất bản
+*** Quản lý Sách
+** Quản lý Người dùng (Thủ thư)
+*** Quản lý Sinh viên
+*** Quản lý Thủ thư
+** Quản lý Mượn Trả (Thủ thư)
+*** Quản lý Phiếu mượn
+*** Quản lý Chi tiết phiếu mượn
+@endwbs

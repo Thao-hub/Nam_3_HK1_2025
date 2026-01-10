@@ -1,0 +1,35 @@
+@startuml
+skinparam style strictuml
+
+|Sinh viên|
+start
+:Chọn menu "Tra cứu sách";
+:Nhập từ khóa tìm kiếm
+(Tên sách, Tác giả, hoặc Thể loại);
+:Nhấn nút "Tìm kiếm";
+
+|Hệ thống|
+:Nhận từ khóa đầu vào;
+:Tạo câu truy vấn SQL (SELECT ... LIKE %keyword%);
+:Truy vấn bảng Sach, TheLoai, NXB;
+
+if (Có kết quả trả về?) then ([Không tìm thấy])
+    :Hiển thị thông báo:
+    "Không tìm thấy sách phù hợp";
+    stop
+else ([Có kết quả])
+    :Lấy danh sách sách phù hợp;
+    :Hiển thị danh sách lên lưới (Grid/List);
+    
+    |Sinh viên|
+    :Xem danh sách kết quả;
+    if (Muốn xem chi tiết?) then ([Có])
+        :Nhấn vào một đầu sách cụ thể;
+        |Hệ thống|
+        :Chuyển sang màn hình Chi tiết sách;
+        stop
+    else ([Không])
+        stop
+    endif
+endif
+@enduml

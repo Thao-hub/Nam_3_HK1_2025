@@ -1,0 +1,48 @@
+@startuml
+skinparam style strictuml
+
+|Sinh viên|
+start
+:Đăng nhập thành công;
+:Chọn menu "Danh sách sách";
+
+|Hệ thống|
+:Nhận yêu cầu hiển thị (Mặc định trang 1);
+:Truy vấn tổng số lượng sách (SELECT COUNT);
+:Tính toán tổng số trang;
+:Truy vấn lấy 10-20 sách của trang hiện tại;
+note right: Sử dụng LIMIT/OFFSET \nđể phân trang
+
+if (Danh sách rỗng?) then ([Đúng])
+    :Hiển thị thông báo:
+    "Thư viện chưa cập nhật sách";
+    stop
+else ([Sai - Có dữ liệu])
+    :Hiển thị lưới/danh sách sách
+    (Ảnh bìa, Tên, Tác giả, Thể loại);
+    
+    |Sinh viên|
+    :Lướt xem danh sách;
+    
+    while (Muốn xem trang khác?) is ([Có])
+        :Nhấn nút số trang (1, 2, 3...) 
+        hoặc nút Next (>);
+        
+        |Hệ thống|
+        :Tính toán Offset dữ liệu mới;
+        :Truy vấn dữ liệu trang tương ứng;
+        :Làm mới (Refresh) vùng hiển thị;
+        
+        |Sinh viên|
+    endwhile ([Không])
+    
+    if (Muốn xem chi tiết?) then ([Có])
+        :Nhấn vào một cuốn sách;
+        |Hệ thống|
+        :Chuyển sang Use-case Xem chi tiết;
+        stop
+    else ([Dừng])
+        stop
+    endif
+endif
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+skinparam style strictuml
+
+|Người dùng|
+start
+:Nhấn nút "Đăng xuất" trên thanh Menu;
+
+|Hệ thống|
+:Hiển thị hộp thoại xác nhận
+"Bạn có chắc chắn muốn đăng xuất?";
+
+|Người dùng|
+if (Chọn "Có"?) then ([Đồng ý])
+    |Hệ thống|
+    :Hủy phiên làm việc hiện tại (Session/Token);
+    :Xóa thông tin Cache cục bộ (nếu có);
+    :Chuyển hướng về màn hình Đăng nhập;
+    
+    |Người dùng|
+    :Nhìn thấy màn hình Đăng nhập;
+    stop
+else ([Không])
+    |Hệ thống|
+    :Đóng hộp thoại xác nhận;
+    :Giữ nguyên màn hình hiện tại;
+    stop
+endif
+@enduml

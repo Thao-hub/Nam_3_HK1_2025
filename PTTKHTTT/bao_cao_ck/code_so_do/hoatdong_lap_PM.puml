@@ -1,0 +1,28 @@
+@startuml
+skinparam style strictuml
+|Thủ thư|
+start
+:Mở chức năng Lập Phiếu Mượn;
+|Hệ thống|
+:Truy vấn danh sách Sinh Viên;
+:Truy vấn danh sách Thủ Thư;
+:Đổ dữ liệu vào 2 ComboBox (SV, Thủ thư);
+|Thủ thư|
+:Chọn Sinh Viên (từ ComboBox);
+|Hệ thống|
+:Tự động hiển thị Tên SV & Lớp tương ứng;
+|Thủ thư|
+:Chọn Thủ Thư lập phiếu (từ ComboBox);
+:Chọn Ngày hẹn trả;
+:Nhấn nút "Tạo Phiếu";
+|Hệ thống|
+:Lấy Ngày hiện tại (GETDATE);
+:INSERT bảng PhieuMuon (TrangThai='Đang mượn');
+if (Tạo thành công?) then ([Đúng])
+    :Thông báo "Tạo phiếu thành công";
+    :Chuyển sang màn hình thêm sách;
+else ([Lỗi])
+    :Báo lỗi hệ thống;
+endif
+stop
+@enduml

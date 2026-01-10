@@ -1,0 +1,18 @@
+@startuml
+skinparam style strictuml
+|Thủ thư|
+start
+:Chọn sách cần xóa từ danh sách;
+:Nhấn nút Xóa;
+|Hệ thống|
+:SELECT count(*) FROM ChiTietMuon WHERE MaSach = ?;
+if (Count > 0?) then ([Có - Đang được mượn])
+    :Báo lỗi: "Sách đang có trong phiếu mượn";
+    stop
+else ([Không - An toàn])
+    :DELETE FROM Sach WHERE MaSach = ?;
+    :Thông báo "Xóa thành công";
+    :Cập nhật lại danh sách hiển thị;
+endif
+stop
+@enduml

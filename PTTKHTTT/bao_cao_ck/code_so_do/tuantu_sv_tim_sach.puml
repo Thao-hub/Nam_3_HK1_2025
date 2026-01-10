@@ -1,0 +1,41 @@
+@startuml
+skinparam style strictuml
+actor "Sinh viên" as SV
+boundary ":ManHinh TraCuu" as UI
+control ":XuLy TimKiem" as Ctrl
+entity ":Sach" as Sach
+
+SV -> UI : Nhập từ khóa & Nhấn 'Tìm kiếm'
+activate UI
+
+UI -> Ctrl : timKiemSach(tuKhoa)
+activate Ctrl
+
+' Hệ thống tìm kiếm trong CSDL
+Ctrl -> Sach : getSachByKeyword(tuKhoa)
+activate Sach
+note right of Sach: Tìm theo Tên OR Tác giả OR Thể loại
+Sach --> Ctrl : List<Sach>
+deactivate Sach
+
+' Kiểm tra kết quả trả về
+alt List<Sach> Rỗng (Không tìm thấy)
+    Ctrl --> UI : Hiển thị thông báo "Không tìm thấy"
+else Có dữ liệu
+    Ctrl --> UI : Hiển thị danh sách sách lên lưới
+    
+    ' Luồng phụ: Xem chi tiết
+    opt Sinh viên xem chi tiết
+        SV -> UI : Chọn một cuốn sách cụ thể
+        UI -> Ctrl : xemChiTiet(MaSach)
+        Ctrl -> Sach : getThongTinChiTiet(MaSach)
+        activate Sach
+        Sach --> Ctrl : ThongTinDayDu
+        deactivate Sach
+        Ctrl --> UI : Hiển thị Popup/Trang chi tiết
+    end
+end
+
+deactivate Ctrl
+deactivate UI
+@enduml

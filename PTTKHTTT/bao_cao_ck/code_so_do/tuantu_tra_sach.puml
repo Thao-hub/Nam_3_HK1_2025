@@ -1,0 +1,47 @@
+@startuml
+actor ":Thủ thư" as TT
+boundary ":ManHinh TraSach" as UI
+control ":XuLy MuonTra" as Ctrl
+entity ":ChiTietMuon" as CTM
+entity ":Sach" as S
+entity ":PhieuMuon" as PM
+
+TT -> UI : Chon sach & Nhan 'Xac Nhan Tra'
+activate UI
+UI -> Ctrl : Xu ly tra sach(MaCTMuon)
+activate Ctrl
+
+par Cap nhat du lieu
+    Ctrl -> CTM : updateNgayTra(Date)
+    activate CTM
+    deactivate CTM
+    
+    Ctrl -> S : capNhatSoLuong(MaSach, +1)
+    activate S
+    deactivate S
+end
+
+Ctrl -> CTM : kiemTraConSachChuaTra(MaPhieu)
+activate CTM
+CTM --> Ctrl : SoLuongChuaTra
+deactivate CTM
+
+alt SoLuongChuaTra > 0
+    Ctrl --> UI : Phieu van trang thai 'Dang muon'
+else Da tra het
+    Ctrl -> PM : layNgayHenTra(MaPhieu)
+    activate PM
+    PM --> Ctrl : NgayHenTra
+    deactivate PM
+    
+    alt Today > NgayHenTra
+        Ctrl -> PM : setTrangThai('Tre han')
+    else Dung han
+        Ctrl -> PM : setTrangThai('Da tra')
+    end
+end
+
+Ctrl --> UI : Thong bao tra sach thanh cong
+deactivate Ctrl
+deactivate UI
+@enduml

@@ -1,0 +1,52 @@
+@startuml
+skinparam style strictuml
+actor "Sinh viên" as SV
+boundary ":ManHinh ChiTietSach" as UI
+control ":XuLy TraCuu" as Ctrl
+entity ":Sach" as Sach
+entity ":TheLoai" as TL
+entity ":NhaXuatBan" as NXB
+
+SV -> UI : Chọn một cuốn sách (Click ảnh/tên)
+activate UI
+
+UI -> Ctrl : layThongTinChiTiet(MaSach)
+activate Ctrl
+
+' Truy vấn thông tin cơ bản của sách
+Ctrl -> Sach : getSachById(MaSach)
+activate Sach
+Sach --> Ctrl : Object Sach (Ten, TacGia, MaTL, MaNXB, SoLuong...)
+deactivate Sach
+
+alt Sách không tồn tại (đã bị xóa)
+    Ctrl --> UI : Thông báo "Sách không còn tồn tại"
+    UI --> SV : Hiển thị lỗi & Quay lại danh sách
+else Sách tồn tại
+    ' Lấy tên hiển thị cho các mã khóa ngoại
+    par Truy vấn thông tin bổ sung
+        Ctrl -> TL : getTenTheLoai(MaTL)
+        activate TL
+        TL --> Ctrl : TenTheLoai
+        deactivate TL
+        
+        Ctrl -> NXB : getTenNXB(MaNXB)
+        activate NXB
+        NXB --> Ctrl : TenNXB
+        deactivate NXB
+    end
+    
+    ' Tính toán trạng thái hiển thị
+    Ctrl -> Ctrl : buildSachDTO()
+    note right: Gộp thông tin: \nSách + Tên TL + Tên NXB
+    
+    Ctrl --> UI : Trả về DTO (Data Transfer Object)
+    
+    ' Hiển thị lên giao diện
+    UI -> UI : renderThongTin()
+    UI --> SV : Hiển thị:\n- Ảnh bìa, Tên, Tác giả\n- Thể loại, NXB\n- Số lượng còn lại\n- Vị trí kệ (nếu có)
+end
+
+deactivate Ctrl
+deactivate UI
+@enduml

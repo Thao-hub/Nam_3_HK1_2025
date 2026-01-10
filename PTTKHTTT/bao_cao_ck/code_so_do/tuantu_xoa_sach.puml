@@ -1,0 +1,31 @@
+@startuml
+actor ":Thủ thư" as TT
+boundary ":ManHinh QuanLySach" as UI
+control ":XuLy Sach" as Ctrl
+entity ":ChiTietMuon" as CTM
+entity ":Sach" as S
+
+TT -> UI : Chon sach & Nhan 'Xoa'
+activate UI
+
+UI -> Ctrl : Yeu cau xoa sach(MaSach)
+activate Ctrl
+
+Ctrl -> CTM : kiemTraSachDangMuon(MaSach)
+activate CTM
+CTM --> Ctrl : SoLuongDangMuon
+deactivate CTM
+
+alt SoLuongDangMuon > 0
+    Ctrl --> UI : Bao loi "Sach dang co trong phieu muon"
+else An toan (Khong ai muon)
+    Ctrl -> S : xoaSach(MaSach)
+    activate S
+    S --> Ctrl : Xoa thanh cong
+    deactivate S
+    Ctrl --> UI : Thong bao & Cap nhat danh sach
+end
+
+deactivate Ctrl
+deactivate UI
+@enduml

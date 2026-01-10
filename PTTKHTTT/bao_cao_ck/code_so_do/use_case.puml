@@ -1,0 +1,61 @@
+@startuml DesignedDomainStereotypeFontColor
+left to right direction
+skinparam actorStyle stickman
+skinparam packageStyle rectangle
+skinparam usecase {
+    BackgroundColor #EAF4FF
+    BorderColor #0055CC
+}
+
+' ================= ACTORS =======================
+actor "Người dùng" as ND 
+actor "Sinh viên" as SV
+actor "Thủ thư" as TT
+
+ND <|-- SV
+ND <|-- TT
+
+rectangle "Hệ thống quản lý thư viện" as System {
+
+    ' ===== XÁC THỰC =====
+    (Đăng nhập) as UC_Login
+    (Đăng xuất) as UC_Logout
+
+    ' ===== TÀI KHOẢN =====
+    (Quên mật khẩu - Liên hệ quản trị viên) as UC_Forgot
+    UC_Login <.. UC_Forgot : <<extend>>
+
+    ' ===== SINH VIÊN =====
+    (Xem danh sách sách) as UC_ViewBooks
+    (Tìm kiếm sách) as UC_Search
+    (Xem chi tiết sách) as UC_Detail
+    (Xem lịch sử mượn) as UC_History
+
+    ' ===== THỦ THƯ =====
+    (Quản lý Thể loại) as UC_Genre
+    (Quản lý Nhà xuất bản) as UC_Publisher
+    (Quản lý Sách) as UC_Book
+    (Quản lý Sinh viên) as UC_AccStudent
+    (Quản lý Thủ thư) as UC_AccLibrarian
+    (Quản lý Phiếu Mượn) as UC_CreatePM
+    (Quản lý Chi tiết Phiếu Mượn) as UC_AddCTPM
+}
+
+' ================= KẾT NỐI ================
+ND --> UC_Login
+ND --> UC_Logout
+
+SV --> UC_ViewBooks
+SV --> UC_Search
+SV --> UC_Detail
+SV --> UC_History
+
+TT --> UC_Genre
+TT --> UC_Publisher
+TT --> UC_Book
+TT --> UC_AccStudent
+TT --> UC_AccLibrarian
+TT --> UC_CreatePM
+TT --> UC_AddCTPM
+
+@enduml

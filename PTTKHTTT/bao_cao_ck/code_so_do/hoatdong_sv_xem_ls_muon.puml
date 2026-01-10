@@ -1,0 +1,34 @@
+@startuml
+skinparam style strictuml
+title Activity Diagram: Xem Lịch sử mượn trả
+
+|Sinh viên|
+start
+:Đăng nhập vào hệ thống;
+:Chọn menu "Lịch sử mượn sách";
+
+|Hệ thống|
+:Lấy MaSinhVien từ Session đăng nhập;
+:Truy vấn bảng PhieuMuon & ChiTietMuon
+(Điều kiện: WHERE MaSinhVien = ...);
+
+if (Danh sách rỗng?) then ([Đúng])
+    :Hiển thị thông báo:
+    "Bạn chưa thực hiện giao dịch mượn nào";
+else ([Sai - Có dữ liệu])
+    :Sắp xếp danh sách theo ngày gần nhất;
+    :Hiển thị bảng lịch sử 
+    (Ngày mượn, Ngày trả, Tên sách, Trạng thái);
+    
+    |Sinh viên|
+    :Xem danh sách;
+    if (Lọc theo trạng thái?) then ([Có])
+        :Chọn bộ lọc (VD: Đang mượn / Trễ hạn);
+        |Hệ thống|
+        :Lọc lại dữ liệu trên giao diện;
+    else ([Không])
+    endif
+endif
+
+stop
+@enduml

@@ -1,0 +1,41 @@
+@startuml
+skinparam style strictuml
+|Sinh viên|
+start
+:Đang xem "Danh sách sách" 
+hoặc "Kết quả tìm kiếm";
+:Nhấn vào Tên sách hoặc Ảnh bìa;
+
+|Hệ thống|
+:Nhận yêu cầu (MaSach);
+:Kết nối CSDL;
+:Truy vấn bảng Sach, TheLoai, NXB
+(JOIN các bảng để lấy tên hiển thị);
+
+if (Sách còn tồn tại?) then ([Không (Null)])
+    :Hiển thị thông báo:
+    "Sách này không còn tồn tại";
+    :Quay lại danh sách;
+    stop
+else ([Có dữ liệu])
+    :Kiểm tra Số lượng tồn kho;
+    if (SoLuong > 0?) then ([Còn hàng])
+        :Gán trạng thái hiển thị: "Sẵn sàng cho mượn";
+    else ([Hết hàng])
+        :Gán trạng thái hiển thị: "Tạm hết sách";
+    endif
+    
+    :Hiển thị màn hình Chi tiết đầy đủ
+    (Bao gồm: Tên, Tác giả, Thể loại, Vị trí kệ...);
+    
+    |Sinh viên|
+    :Xem thông tin chi tiết;
+    
+    if (Muốn quay lại?) then ([Có])
+        :Nhấn nút "Quay lại" hoặc "Đóng";
+        |Hệ thống|
+        :Trở về màn hình danh sách trước đó;
+        stop
+    endif
+endif
+@enduml

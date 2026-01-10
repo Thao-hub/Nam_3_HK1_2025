@@ -1,0 +1,36 @@
+@startuml
+actor ":Thủ thư" as TT
+boundary ":ManHinh ChiTietMuon" as UI
+control ":XuLy MuonTra" as Ctrl
+entity ":Sach" as S
+entity ":ChiTietMuon" as CTM
+
+TT -> UI : Nhap Ma Sach
+activate UI
+UI -> Ctrl : Yeu cau them sach vao phieu(MaPhieu, MaSach)
+activate Ctrl
+
+Ctrl -> S : kiemTraConSach(MaSach)
+activate S
+S --> Ctrl : SoLuongTon
+deactivate S
+
+alt SoLuongTon <= 0
+    Ctrl --> UI : Bao loi "Sach da het"
+else Con sach
+    par Xu ly song song (Transaction)
+        Ctrl -> CTM : themChiTietMuon()
+        activate CTM
+        deactivate CTM
+        
+        Ctrl -> S : capNhatSoLuong(MaSach, -1)
+        activate S
+        deactivate S
+    end
+    
+    Ctrl --> UI : Cap nhat luoi danh sach
+end
+
+deactivate Ctrl
+deactivate UI
+@enduml

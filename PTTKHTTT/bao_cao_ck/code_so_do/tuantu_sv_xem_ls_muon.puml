@@ -1,0 +1,47 @@
+@startuml
+skinparam style strictuml
+actor "Sinh viên" as SV
+boundary ":ManHinh LichSu" as UI
+control ":XuLy MuonTra" as Ctrl
+entity ":PhieuMuon" as PM
+entity ":ChiTietMuon" as CTM
+
+SV -> UI : Mở menu 'Lịch sử mượn'
+activate UI
+
+UI -> Ctrl : layLichSuMuon()
+activate Ctrl
+
+' Lấy User hiện tại từ Session
+Ctrl -> Ctrl : getSessionUser() -> MaSV
+
+' Truy vấn dữ liệu
+Ctrl -> PM : getPhieuBySinhVien(MaSV)
+activate PM
+PM --> Ctrl : List<PhieuMuon>
+deactivate PM
+
+loop Duyệt từng phiếu mượn
+    Ctrl -> CTM : getChiTiet(MaPhieuMuon)
+    activate CTM
+    CTM --> Ctrl : List<SachMuon>
+    deactivate CTM
+end
+
+' Trả kết quả về giao diện
+alt Không có dữ liệu
+    Ctrl --> UI : Hiển thị "Bạn chưa có giao dịch nào"
+else Có dữ liệu
+    Ctrl --> UI : Hiển thị bảng danh sách (Ngày mượn, Sách, Trạng thái)
+    
+    ' Luồng phụ: Lọc dữ liệu
+    opt Sinh viên Lọc trạng thái (VD: Đang mượn)
+        SV -> UI : Chọn bộ lọc 'Đang mượn'
+        UI -> UI : filterData('Đang mượn')
+        UI --> SV : Cập nhật lại bảng hiển thị
+    end
+end
+
+deactivate Ctrl
+deactivate UI
+@enduml

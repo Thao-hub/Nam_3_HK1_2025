@@ -1,0 +1,37 @@
+@startuml
+actor ":Thủ thư" as TT
+boundary ":ManHinh ThemSV" as UI
+control ":XuLy SinhVien" as Ctrl
+entity ":SinhVien" as SV
+entity ":NguoiDung" as ND
+
+TT -> UI : Nhap thong tin SV & Nhan Luu
+activate UI
+
+UI -> Ctrl : Yeu cau them SV(ThongTinSV)
+activate Ctrl
+
+Ctrl -> SV : kiemTraTonTai(MaSV)
+activate SV
+SV --> Ctrl : Ket qua (Co/Khong)
+deactivate SV
+
+alt MaSV da ton tai
+    Ctrl --> UI : Bao loi "Ma SV da ton tai"
+else MaSV hop le
+    Ctrl -> ND : taoTaiKhoan(MaSV, PassDefault)
+    activate ND
+    ND --> Ctrl : Tao User thanh cong
+    deactivate ND
+    
+    Ctrl -> SV : themSinhVien(ThongTinSV)
+    activate SV
+    SV --> Ctrl : Tao Profile thanh cong
+    deactivate SV
+    
+    Ctrl --> UI : Thong bao thanh cong
+end
+
+deactivate Ctrl
+deactivate UI
+@enduml

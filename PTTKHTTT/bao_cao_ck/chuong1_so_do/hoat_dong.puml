@@ -1,0 +1,42 @@
+@startuml
+skinparam style strictuml
+skinparam ActivityBackgroundColor White
+skinparam ActivityBorderColor Black
+
+|:Khách hàng|
+start
+:Mang sản phẩm ra quầy;
+|:Thu ngân|
+:Quét mã vạch sản phẩm;
+|:Hệ thống|
+:Lấy thông tin giá bán;
+:Thêm vào giỏ hàng ảo;
+|:Thu ngân|
+if (Khách có thẻ thành viên?) then ([Có])
+    :Nhập mã khách hàng;
+    |:Hệ thống|
+    :Áp dụng giảm giá (nếu có);
+else ([Không])
+endif
+
+|:Thu ngân|
+:Xác nhận tổng tiền;
+:Nhận tiền từ khách;
+
+|:Hệ thống|
+:Ghi nhận thanh toán;
+if (Thanh toán thành công?) then ([Đúng])
+    fork
+        :Trừ tồn kho;
+    fork again
+        :In hóa đơn;
+    end fork
+    |:Khách hàng|
+    :Nhận hóa đơn & Hàng;
+    stop
+else ([Lỗi])
+    |:Thu ngân|
+    :Thông báo lỗi;
+    stop
+endif
+@enduml

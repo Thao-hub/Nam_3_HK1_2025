@@ -1,0 +1,22 @@
+@startuml
+skinparam style strictuml
+|Thủ thư|
+start
+:Nhập thông tin SV (Mã, Tên, Lớp...);
+:Nhấn Lưu;
+|Hệ thống|
+:Kiểm tra trùng MaSinhVien?;
+if (Đã tồn tại?) then ([Có])
+    :Báo lỗi "Mã SV đã tồn tại";
+    stop
+else ([Không])
+    :INSERT bảng NguoiDung (User=MaSV, Pass=Mặc định);
+    if (Tạo User thành công?) then ([Đúng])
+        :INSERT bảng SinhVien;
+        :Thông báo thành công;
+    else ([Lỗi])
+        :Rollback & Báo lỗi hệ thống;
+    endif
+endif
+stop
+@enduml

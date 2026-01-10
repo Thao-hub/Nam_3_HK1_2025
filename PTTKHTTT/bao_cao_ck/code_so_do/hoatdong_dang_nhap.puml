@@ -1,0 +1,22 @@
+@startuml
+skinparam style strictuml
+|Người dùng|
+start
+:Nhập Tên đăng nhập & Mật khẩu;
+:Nhấn nút Đăng nhập;
+|Hệ thống|
+:Hash mật khẩu (nếu có);
+:Truy vấn bảng NguoiDung;
+if (Tài khoản tồn tại & Mật khẩu đúng?) then ([Sai])
+    :Hiển thị thông báo lỗi;
+    stop
+else ([Đúng])
+    :Lấy thông tin VaiTro;
+    if (VaiTro == 'thuthu'?) then ([Đúng])
+        :Chuyển hướng trang Quản lý (Admin);
+    else ([Sai (sinhvien)])
+        :Chuyển hướng trang Tra cứu (User);
+    endif
+endif
+stop
+@enduml
